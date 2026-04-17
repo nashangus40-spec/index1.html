@@ -3,64 +3,368 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SiteFlow</title>
+  <title>Snodgrass Contracting Project Portal</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fb; color: #0f172a; }
     .hidden { display: none !important; }
-    .login-wrap { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #0f172a, #111827); padding: 24px; }
-    .login-card { width: 100%; max-width: 980px; background: white; border-radius: 28px; overflow: hidden; display: grid; grid-template-columns: 1.1fr 0.9fr; }
-    .hero { padding: 48px; background: linear-gradient(135deg, #0f172a, #1e293b); color: white; }
-    .hero h1 { font-size: 48px; line-height: 1.05; margin: 24px 0 12px; }
-    .hero p { color: #cbd5e1; }
-    .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
-    .chip { padding: 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); }
-    .form { padding: 48px; }
-    .form input, .form select, .form textarea { width: 100%; min-height: 46px; border-radius: 14px; border: 1px solid #cbd5e1; padding: 10px 14px; margin-top: 12px; font: inherit; }
-    .btn { border: 0; border-radius: 14px; padding: 12px 16px; background: #0f172a; color: white; font-weight: 700; cursor: pointer; }
-    .btn.light { background: white; color: #0f172a; border: 1px solid #cbd5e1; }
-    .btn.gray { background: #e2e8f0; color: #0f172a; }
-    .demo { margin-top: 18px; padding: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; line-height: 1.8; }
-    .app { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
-    .sidebar { background: white; border-right: 1px solid #e2e8f0; padding: 16px; }
-    .brand { display: flex; gap: 12px; align-items: center; padding: 8px; }
-    .logo { width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center; background: #0f172a; color: white; font-weight: 700; }
-    .nav-item { padding: 10px 12px; border-radius: 14px; margin-top: 8px; background: #f8fafc; }
+
+    :root {
+      --brand-blue: #0f6fae;
+      --brand-dark: #123047;
+      --brand-gray: #6b7280;
+      --line: #dbe4ee;
+      --panel: #ffffff;
+      --soft: #f8fbff;
+    }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0b2234, #0f6fae);
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 1120px;
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      box-shadow: 0 12px 30px rgba(15, 35, 52, 0.2);
+    }
+
+    .hero {
+      padding: 48px;
+      background: linear-gradient(135deg, #0d2436, #154564);
+      color: white;
+    }
+
+    .hero-logo {
+      max-width: 360px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 28px;
+      background: white;
+      padding: 12px 16px;
+      border-radius: 20px;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      line-height: 1.05;
+      margin: 18px 0 12px;
+    }
+
+    .hero p {
+      color: #d8e7f5;
+      font-size: 17px;
+    }
+
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      font-weight: 600;
+    }
+
+    .form {
+      padding: 48px;
+      background: white;
+    }
+
+    .form input,
+    .form select,
+    .form textarea,
+    .card input,
+    .card select,
+    .card textarea {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font: inherit;
+      background: white;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      background: var(--brand-dark);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn.light {
+      background: white;
+      color: var(--brand-dark);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn.gray {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn.blue {
+      background: var(--brand-blue);
+      color: white;
+    }
+
+    .demo {
+      margin-top: 18px;
+      padding: 18px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      line-height: 1.8;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: white;
+      border-right: 1px solid var(--line);
+      padding: 16px;
+    }
+
+    .brand {
+      display: block;
+      padding: 8px;
+      margin-bottom: 18px;
+    }
+
+    .brand img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      background: white;
+      padding: 8px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--brand-gray);
+      margin-top: 8px;
+      padding-left: 4px;
+    }
+
+    .nav-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-top: 8px;
+      background: var(--soft);
+      font-weight: 600;
+      color: #213547;
+    }
+
     .main { padding: 28px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .userbox { display: flex; align-items: center; gap: 12px; background: white; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 18px; }
-    .avatar { width: 38px; height: 38px; border-radius: 999px; background: #e2e8f0; display: grid; place-items: center; font-weight: 700; }
-    .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-    .controls input, .controls select { height: 44px; border-radius: 14px; border: 1px solid #cbd5e1; padding: 0 12px; background: white; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .userbox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 18px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: #dbe7f3;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .controls input,
+    .controls select {
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      padding: 0 12px;
+      background: white;
+    }
+
     .search { min-width: 280px; }
-    .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 18px; }
-    .grid2 { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-top: 18px; }
-    .grid2eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .card { background: white; border: 1px solid #e2e8f0; border-radius: 20px; padding: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+
+    .grid5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .grid2eq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+    }
+
     .stat-title { color: #64748b; font-size: 14px; }
-    .stat-value { font-size: 28px; font-weight: 700; margin-top: 10px; }
+    .stat-value { font-size: 28px; font-weight: 700; margin-top: 10px; color: var(--brand-dark); }
     .muted { color: #64748b; }
     .small { font-size: 12px; }
-    .section-title { font-size: 20px; font-weight: 700; }
+    .section-title { font-size: 20px; font-weight: 700; color: var(--brand-dark); }
     .section-desc { color: #64748b; font-size: 14px; margin-top: 4px; margin-bottom: 16px; }
-    .project { border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px; margin-top: 12px; }
-    .badge { display: inline-block; padding: 6px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12px; font-weight: 700; margin-right: 6px; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
-    .tab { border: 0; border-radius: 14px; padding: 10px 14px; background: white; cursor: pointer; font-weight: 700; border: 1px solid #e2e8f0; }
-    .tab.active { background: #0f172a; color: white; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f5f9; font-size: 14px; vertical-align: top; }
-    th { color: #64748b; font-size: 13px; border-bottom-color: #e2e8f0; }
-    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .tab {
+      border: 0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: white;
+      cursor: pointer;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      color: var(--brand-dark);
+    }
+
+    .tab.active {
+      background: var(--brand-dark);
+      color: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid #eef3f7;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    th {
+      color: #64748b;
+      font-size: 13px;
+      border-bottom-color: var(--line);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
     .full { grid-column: 1 / -1; }
-    .notice { margin-top: 12px; color: #166534; background: #ecfdf5; border: 1px solid #bbf7d0; padding: 10px 12px; border-radius: 12px; display: inline-block; }
+
+    .notice {
+      margin-top: 12px;
+      color: #166534;
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    .portal-banner {
+      background: linear-gradient(90deg, #eaf5ff, #f8fbff);
+      border: 1px solid #d6e8f7;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      color: var(--brand-dark);
+      font-weight: 600;
+    }
+
     @media (max-width: 1100px) {
       .grid5 { grid-template-columns: repeat(2, 1fr); }
       .grid2, .grid2eq, .login-card, .form-grid { grid-template-columns: 1fr; }
       .app { grid-template-columns: 1fr; }
       .sidebar { display: none; }
     }
+
     @media (max-width: 700px) {
       .grid5 { grid-template-columns: 1fr; }
       .hero h1 { font-size: 36px; }
@@ -71,32 +375,27 @@
   <div id="login" class="login-wrap">
     <div class="login-card">
       <div class="hero">
-        <div style="display:flex;gap:12px;align-items:center;">
-          <div class="logo">SF</div>
-          <div>
-            <div style="font-size:24px;font-weight:700;">SiteFlow</div>
-            <div class="muted" style="color:#cbd5e1;">Construction operations dashboard</div>
-          </div>
-        </div>
-        <h1>Construction management, simplified.</h1>
-        <p>A Procore-style demo with live editing, browser saving, projects, RFIs, submittals, punch list, timesheets, invoices, and change orders.</p>
+        <img class="hero-logo" alt="Snodgrass Contracting logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAZABkAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAClAcgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QATRAAAQMDAgQDBQUEBwYFBQAAARECAwQFEQASITFBBhMiUWFxFDKBkaEHI0KxwRVS0fAHFSNSYnLxFjRDU3OCk6Ky8QckQ1Rjc5P/xAAaAQADAQEBAQAAAAAAAAAAAAABAgMABAUH/8QALREAAgICAgEDAwMEAwAAAAAAAAECEQMhEjEEQVEFEyJhcYGRobHB8DKR0f/aAAwDAQACEQMRAD8A+4KKKKAP//Z" />
+        <h1>Snodgrass Contracting Project Portal</h1>
+        <p>A branded construction operations workspace with live editing for project tracking, RFIs, submittals, change orders, punch list, notes, and finance status.</p>
         <div class="chips">
           <div class="chip">Projects</div>
           <div class="chip">RFIs</div>
           <div class="chip">Submittals</div>
+          <div class="chip">Change Orders</div>
           <div class="chip">Punch List</div>
-          <div class="chip">Timesheets</div>
-          <div class="chip">Invoices</div>
+          <div class="chip">Finance</div>
         </div>
       </div>
+
       <div class="form">
-        <div class="muted small" style="font-weight:700;">Demo sign in</div>
+        <div class="muted small" style="font-weight:700;">Snodgrass Contracting access</div>
         <div style="font-size:34px;font-weight:700;margin-top:8px;">Welcome back</div>
         <div class="muted" style="margin-top:8px;">Use any demo account below.</div>
         <input id="email" value="pm@siteflow.app" />
         <input id="password" type="password" value="demo123" />
         <div id="error" style="color:#dc2626;margin-top:12px;display:none;">Invalid demo login</div>
-        <button class="btn" style="width:100%;margin-top:14px;" onclick="login()">Sign in</button>
+        <button class="btn blue" style="width:100%;margin-top:14px;" onclick="login()">Sign in</button>
         <div class="demo">
           <div><strong>Demo accounts</strong></div>
           <div>pm@siteflow.app / demo123</div>
@@ -110,27 +409,24 @@
   <div id="app" class="app hidden">
     <aside class="sidebar">
       <div class="brand">
-        <div class="logo">SF</div>
-        <div>
-          <div style="font-weight:700;">SiteFlow</div>
-          <div class="small muted">Construction Operations</div>
-        </div>
+        <img alt="Snodgrass Contracting logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAZABkAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAClAcgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QATRAAAQMDAgQDBQUEBwYFBQAAARECAwQFEQASITFBBhMiUWFxFDKBkaEHI0KxwRVS0fAHFSNSYnLxFjRDU3OCk6Ky8QckQ1Rjc5P/xAAaAQADAQEBAQAAAAAAAAAAAAABAgMABAUH/8QALREAAgICAgEDAwMEAwAAAAAAAAECEQMhEjEEQVEFEyJhcYGRobHB8DKR0f/aAAwDAQACEQMRAD8A+4KKKKAP//Z" />
+        <div class="brand-sub">Snodgrass Contracting · Construction Operations</div>
       </div>
       <div class="nav-item">Dashboard</div>
       <div class="nav-item">Projects</div>
       <div class="nav-item">RFIs</div>
       <div class="nav-item">Submittals</div>
       <div class="nav-item">Daily Logs</div>
-      <div class="nav-item">Tasks</div>
       <div class="nav-item">Change Orders</div>
+      <div class="nav-item">Punch List</div>
       <div class="nav-item">Finance</div>
     </aside>
 
     <main class="main">
       <div class="topbar">
         <div>
-          <div style="font-size:34px;font-weight:700;">Construction management platform</div>
-          <div class="muted" style="margin-top:6px;">Now with live editing and browser save.</div>
+          <div style="font-size:34px;font-weight:700;">Snodgrass Contracting</div>
+          <div class="muted" style="margin-top:6px;">Live project portal with browser save.</div>
         </div>
         <div class="userbox">
           <div id="avatar" class="avatar">JL</div>
@@ -142,6 +438,8 @@
         </div>
       </div>
 
+      <div class="portal-banner">Snodgrass Contracting Project Portal · Updates save in this browser automatically.</div>
+
       <div class="controls">
         <input id="search" class="search" placeholder="Search projects, RFIs, docs..." oninput="render()" />
         <select id="projectFilter" onchange="render()">
@@ -150,8 +448,11 @@
       </div>
 
       <div class="toolbar">
-        <button class="btn" onclick="toggleProjectForm()">Add Project</button>
-        <button class="btn light" onclick="toggleRFIForm()">Add RFI</button>
+        <button class="btn blue" onclick="toggleProjectForm()">Add Project</button>
+        <button class="btn" onclick="toggleRFIForm()">Add RFI</button>
+        <button class="btn" onclick="toggleSubmittalForm()">Add Submittal</button>
+        <button class="btn" onclick="toggleCOForm()">Add Change Order</button>
+        <button class="btn" onclick="togglePunchForm()">Add Punch Item</button>
         <button class="btn gray" onclick="resetData()">Reset Demo Data</button>
       </div>
 
@@ -168,7 +469,7 @@
           <input id="newProjectDueDate" type="date" class="full" />
         </div>
         <div class="toolbar">
-          <button class="btn" onclick="addProject()">Save Project</button>
+          <button class="btn blue" onclick="addProject()">Save Project</button>
           <button class="btn light" onclick="toggleProjectForm()">Cancel</button>
         </div>
       </div>
@@ -185,8 +486,56 @@
           <input id="newRfiPriority" placeholder="Priority" value="Medium" />
         </div>
         <div class="toolbar">
-          <button class="btn" onclick="addRFI()">Save RFI</button>
+          <button class="btn blue" onclick="addRFI()">Save RFI</button>
           <button class="btn light" onclick="toggleRFIForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div id="submittalFormWrap" class="card hidden" style="margin-top:16px;">
+        <div class="section-title">Add submittal</div>
+        <div class="section-desc">Create a new submittal and save it in this browser.</div>
+        <div class="form-grid">
+          <input id="newSubmittalPackage" class="full" placeholder="Package" />
+          <input id="newSubmittalSpec" placeholder="Spec section" />
+          <select id="newSubmittalProject"></select>
+          <input id="newSubmittalStatus" placeholder="Status" value="In Review" />
+          <input id="newSubmittalDue" type="date" />
+        </div>
+        <div class="toolbar">
+          <button class="btn blue" onclick="addSubmittal()">Save Submittal</button>
+          <button class="btn light" onclick="toggleSubmittalForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div id="coFormWrap" class="card hidden" style="margin-top:16px;">
+        <div class="section-title">Add change order</div>
+        <div class="section-desc">Create a new change order and save it in this browser.</div>
+        <div class="form-grid">
+          <input id="newCoTitle" class="full" placeholder="Title" />
+          <select id="newCoProject"></select>
+          <input id="newCoSubmittedBy" placeholder="Submitted by" value="PM" />
+          <input id="newCoAmount" type="number" placeholder="Amount" />
+          <input id="newCoStatus" placeholder="Status" value="Pending Owner Approval" />
+        </div>
+        <div class="toolbar">
+          <button class="btn blue" onclick="addCO()">Save Change Order</button>
+          <button class="btn light" onclick="toggleCOForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div id="punchFormWrap" class="card hidden" style="margin-top:16px;">
+        <div class="section-title">Add punch item</div>
+        <div class="section-desc">Create a new punch list item and save it in this browser.</div>
+        <div class="form-grid">
+          <input id="newPunchItem" class="full" placeholder="Item" />
+          <select id="newPunchProject"></select>
+          <input id="newPunchLocation" placeholder="Location" />
+          <input id="newPunchAssignee" placeholder="Assignee" />
+          <input id="newPunchStatus" placeholder="Status" value="Open" />
+        </div>
+        <div class="toolbar">
+          <button class="btn blue" onclick="addPunch()">Save Punch Item</button>
+          <button class="btn light" onclick="togglePunchForm()">Cancel</button>
         </div>
       </div>
 
@@ -204,7 +553,7 @@
           <div class="section-desc">Edit these notes and they stay saved in this browser.</div>
           <textarea id="notesEditor" rows="8" placeholder="Type one note per line..."></textarea>
           <div class="toolbar">
-            <button class="btn" onclick="saveNotes()">Save Notes</button>
+            <button class="btn blue" onclick="saveNotes()">Save Notes</button>
           </div>
           <div id="notesSaved" class="notice hidden">Notes saved.</div>
           <div id="notes"></div>
@@ -217,7 +566,7 @@
   </div>
 
 <script>
-const STORAGE_KEY = 'siteflow-live-edit-v1';
+const STORAGE_KEY = 'snodgrass-portal-v2';
 
 const defaultData = {
   users: {
@@ -271,11 +620,10 @@ const defaultData = {
     ['INV-1092','Stone Ridge Concrete','Summit Distribution Center','$143,200','Approved','2026-04-19']
   ],
   notes: [
-    'Single-file demo app.',
-    'Easy to update directly in GitHub.',
-    '1 timesheets need review.',
-    '1 invoices are pending.',
-    '1 submittals are in review.'
+    'Snodgrass Contracting project portal is live.',
+    'Use Add buttons to create records directly in the browser.',
+    'Submittals, change orders, and punch list are editable.',
+    'Use Reset Demo Data to restore the original sample records.'
   ]
 };
 
@@ -285,7 +633,6 @@ let activeTab = 'rfis';
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
 }
-
 function loadData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -294,11 +641,21 @@ function loadData() {
     return clone(defaultData);
   }
 }
-
 function persist() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
-
+function currency(n) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+}
+function toMoneyString(n) {
+  return currency(Number(n || 0));
+}
+function cell(tag, html) {
+  return `<${tag}>${html}</${tag}>`;
+}
+function table(headers, rows) {
+  return `<div class="card"><table><thead><tr>${headers.map(h => cell('th', h)).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => cell('td', c)).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
 function resetData() {
   if (!confirm('Reset all saved browser edits?')) return;
   data = clone(defaultData);
@@ -307,17 +664,6 @@ function resetData() {
   syncNoteEditor();
   render();
 }
-
-function currency(n) {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
-}
-function cell(tag, html) {
-  return `<${tag}>${html}</${tag}>`;
-}
-function table(headers, rows) {
-  return `<div class="card"><table><thead><tr>${headers.map(h => cell('th', h)).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => cell('td', c)).join('')}</tr>`).join('')}</tbody></table></div>`;
-}
-
 function login() {
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
@@ -336,39 +682,34 @@ function login() {
   syncNoteEditor();
   render();
 }
-
 function logout() {
   document.getElementById('app').classList.add('hidden');
   document.getElementById('login').classList.remove('hidden');
 }
-
 function populateProjects() {
-  const projectFilter = document.getElementById('projectFilter');
-  const rfiProject = document.getElementById('newRfiProject');
-  const options = '<option>All Projects</option>' + data.projects.map(p => `<option>${p.name}</option>`).join('');
-  projectFilter.innerHTML = options;
-  rfiProject.innerHTML = data.projects.map(p => `<option>${p.name}</option>`).join('');
+  const names = data.projects.map(p => `<option>${p.name}</option>`).join('');
+  document.getElementById('projectFilter').innerHTML = '<option>All Projects</option>' + names;
+  document.getElementById('newRfiProject').innerHTML = names;
+  document.getElementById('newSubmittalProject').innerHTML = names;
+  document.getElementById('newCoProject').innerHTML = names;
+  document.getElementById('newPunchProject').innerHTML = names;
 }
-
 function syncNoteEditor() {
-  document.getElementById('notesEditor').value = data.notes.join('\n');
+  document.getElementById('notesEditor').value = data.notes.join('\\n');
 }
-
 function saveNotes() {
-  data.notes = document.getElementById('notesEditor').value.split('\n').map(x => x.trim()).filter(Boolean);
+  data.notes = document.getElementById('notesEditor').value.split('\\n').map(x => x.trim()).filter(Boolean);
   persist();
   render();
   const msg = document.getElementById('notesSaved');
   msg.classList.remove('hidden');
   setTimeout(() => msg.classList.add('hidden'), 1500);
 }
-
-function toggleProjectForm() {
-  document.getElementById('projectFormWrap').classList.toggle('hidden');
-}
-function toggleRFIForm() {
-  document.getElementById('rfiFormWrap').classList.toggle('hidden');
-}
+function toggleProjectForm() { document.getElementById('projectFormWrap').classList.toggle('hidden'); }
+function toggleRFIForm() { document.getElementById('rfiFormWrap').classList.toggle('hidden'); }
+function toggleSubmittalForm() { document.getElementById('submittalFormWrap').classList.toggle('hidden'); }
+function toggleCOForm() { document.getElementById('coFormWrap').classList.toggle('hidden'); }
+function togglePunchForm() { document.getElementById('punchFormWrap').classList.toggle('hidden'); }
 
 function addProject() {
   const name = document.getElementById('newProjectName').value.trim();
@@ -406,23 +747,65 @@ function addRFI() {
   document.getElementById('rfiFormWrap').classList.add('hidden');
 }
 
+function addSubmittal() {
+  const pkg = document.getElementById('newSubmittalPackage').value.trim();
+  const spec = document.getElementById('newSubmittalSpec').value.trim();
+  const project = document.getElementById('newSubmittalProject').value;
+  const status = document.getElementById('newSubmittalStatus').value.trim() || 'In Review';
+  const due = document.getElementById('newSubmittalDue').value || '';
+  if (!pkg) return alert('Enter a submittal package.');
+  const nextId = 'SUB-' + String(300 + data.submittals.length + 1);
+  data.submittals.unshift([nextId, pkg, spec, project, status, due]);
+  persist();
+  render();
+  ['newSubmittalPackage','newSubmittalSpec','newSubmittalStatus','newSubmittalDue'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('newSubmittalStatus').value = 'In Review';
+  document.getElementById('submittalFormWrap').classList.add('hidden');
+}
+
+function addCO() {
+  const title = document.getElementById('newCoTitle').value.trim();
+  const project = document.getElementById('newCoProject').value;
+  const submittedBy = document.getElementById('newCoSubmittedBy').value.trim() || 'PM';
+  const amount = document.getElementById('newCoAmount').value || 0;
+  const status = document.getElementById('newCoStatus').value.trim() || 'Pending Owner Approval';
+  if (!title) return alert('Enter a change order title.');
+  const nextId = 'CO-' + String(18 + data.cos.length + 1).padStart(3, '0');
+  data.cos.unshift([nextId, title, project, submittedBy, toMoneyString(amount), status]);
+  persist();
+  render();
+  ['newCoTitle','newCoSubmittedBy','newCoAmount','newCoStatus'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('newCoSubmittedBy').value = 'PM';
+  document.getElementById('newCoStatus').value = 'Pending Owner Approval';
+  document.getElementById('coFormWrap').classList.add('hidden');
+}
+
+function addPunch() {
+  const item = document.getElementById('newPunchItem').value.trim();
+  const project = document.getElementById('newPunchProject').value;
+  const location = document.getElementById('newPunchLocation').value.trim() || 'TBD';
+  const assignee = document.getElementById('newPunchAssignee').value.trim() || 'TBD';
+  const status = document.getElementById('newPunchStatus').value.trim() || 'Open';
+  if (!item) return alert('Enter a punch item.');
+  const nextId = 'PL-' + String(200 + data.punch.length + 1);
+  data.punch.unshift([nextId, item, project, location, assignee, status]);
+  persist();
+  render();
+  ['newPunchItem','newPunchLocation','newPunchAssignee','newPunchStatus'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('newPunchStatus').value = 'Open';
+  document.getElementById('punchFormWrap').classList.add('hidden');
+}
+
 function editProject(id) {
   const p = data.projects.find(x => x.id === id);
   if (!p) return;
-  const name = prompt('Project name:', p.name);
-  if (name === null) return;
-  const client = prompt('Client:', p.client);
-  if (client === null) return;
-  const stage = prompt('Stage:', p.stage);
-  if (stage === null) return;
-  const completion = prompt('Completion %:', p.completion);
-  if (completion === null) return;
-  const budget = prompt('Budget:', p.budget);
-  if (budget === null) return;
-  const spent = prompt('Spent:', p.spent);
-  if (spent === null) return;
-  const dueDate = prompt('Due date (YYYY-MM-DD):', p.dueDate);
-  if (dueDate === null) return;
+  const name = prompt('Project name:', p.name); if (name === null) return;
+  const client = prompt('Client:', p.client); if (client === null) return;
+  const stage = prompt('Stage:', p.stage); if (stage === null) return;
+  const completion = prompt('Completion %:', p.completion); if (completion === null) return;
+  const budget = prompt('Budget:', p.budget); if (budget === null) return;
+  const spent = prompt('Spent:', p.spent); if (spent === null) return;
+  const dueDate = prompt('Due date (YYYY-MM-DD):', p.dueDate); if (dueDate === null) return;
   p.name = name.trim() || p.name;
   p.client = client.trim() || p.client;
   p.stage = stage.trim() || p.stage;
@@ -434,7 +817,6 @@ function editProject(id) {
   populateProjects();
   render();
 }
-
 function deleteProject(id) {
   if (!confirm('Delete this project?')) return;
   data.projects = data.projects.filter(p => p.id !== id);
@@ -446,16 +828,11 @@ function deleteProject(id) {
 function editRFI(id) {
   const r = data.rfis.find(x => x[0] === id);
   if (!r) return;
-  const subject = prompt('Subject:', r[1]);
-  if (subject === null) return;
-  const status = prompt('Status:', r[3]);
-  if (status === null) return;
-  const assignee = prompt('Assignee:', r[4]);
-  if (assignee === null) return;
-  const due = prompt('Due date (YYYY-MM-DD):', r[5]);
-  if (due === null) return;
-  const priority = prompt('Priority:', r[6]);
-  if (priority === null) return;
+  const subject = prompt('Subject:', r[1]); if (subject === null) return;
+  const status = prompt('Status:', r[3]); if (status === null) return;
+  const assignee = prompt('Assignee:', r[4]); if (assignee === null) return;
+  const due = prompt('Due date (YYYY-MM-DD):', r[5]); if (due === null) return;
+  const priority = prompt('Priority:', r[6]); if (priority === null) return;
   r[1] = subject.trim() || r[1];
   r[3] = status.trim() || r[3];
   r[4] = assignee.trim() || r[4];
@@ -464,10 +841,72 @@ function editRFI(id) {
   persist();
   render();
 }
-
 function deleteRFI(id) {
   if (!confirm('Delete this RFI?')) return;
   data.rfis = data.rfis.filter(r => r[0] !== id);
+  persist();
+  render();
+}
+
+function editSubmittal(id) {
+  const s = data.submittals.find(x => x[0] === id);
+  if (!s) return;
+  const pkg = prompt('Package:', s[1]); if (pkg === null) return;
+  const spec = prompt('Spec section:', s[2]); if (spec === null) return;
+  const status = prompt('Status:', s[4]); if (status === null) return;
+  const due = prompt('Due date (YYYY-MM-DD):', s[5]); if (due === null) return;
+  s[1] = pkg.trim() || s[1];
+  s[2] = spec.trim() || s[2];
+  s[4] = status.trim() || s[4];
+  s[5] = due.trim() || s[5];
+  persist();
+  render();
+}
+function deleteSubmittal(id) {
+  if (!confirm('Delete this submittal?')) return;
+  data.submittals = data.submittals.filter(s => s[0] !== id);
+  persist();
+  render();
+}
+
+function editCO(id) {
+  const c = data.cos.find(x => x[0] === id);
+  if (!c) return;
+  const title = prompt('Title:', c[1]); if (title === null) return;
+  const submittedBy = prompt('Submitted by:', c[3]); if (submittedBy === null) return;
+  const amount = prompt('Amount:', c[4].replace(/[^0-9.]/g,'')); if (amount === null) return;
+  const status = prompt('Status:', c[5]); if (status === null) return;
+  c[1] = title.trim() || c[1];
+  c[3] = submittedBy.trim() || c[3];
+  c[4] = toMoneyString(amount);
+  c[5] = status.trim() || c[5];
+  persist();
+  render();
+}
+function deleteCO(id) {
+  if (!confirm('Delete this change order?')) return;
+  data.cos = data.cos.filter(c => c[0] !== id);
+  persist();
+  render();
+}
+
+function editPunch(id) {
+  const p = data.punch.find(x => x[0] === id);
+  if (!p) return;
+  const item = prompt('Item:', p[1]); if (item === null) return;
+  const location = prompt('Location:', p[3]); if (location === null) return;
+  const assignee = prompt('Assignee:', p[4]); if (assignee === null) return;
+  const status = prompt('Status:', p[5]); if (status === null) return;
+  p[1] = item.trim() || p[1];
+  p[3] = location.trim() || p[3];
+  p[4] = assignee.trim() || p[4];
+  p[5] = status.trim() || p[5];
+  persist();
+  render();
+}
+function deletePunch(id) {
+  if (!confirm('Delete this punch item?')) return;
+  data.punch = data.punch.filter(p => p[0] !== id);
   persist();
   render();
 }
@@ -518,7 +957,7 @@ function render() {
         <div>
           <div class="small muted">Completion</div>
           <div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:8px;">
-            <div style="height:100%;width:${p.completion}%;background:#0f172a;"></div>
+            <div style="height:100%;width:${p.completion}%;background:#0f6fae;"></div>
           </div>
           <div style="font-weight:700;margin-top:10px;">${p.completion}% complete</div>
         </div>
@@ -556,13 +995,20 @@ function render() {
   );
 
   const rfiRows = f(data.rfis, 2).map(r => [
-    r[0],
-    r[1],
-    r[2],
-    r[3],
-    r[4],
-    r[5],
+    r[0], r[1], r[2], r[3], r[4], r[5],
     `${r[6]}<div class="toolbar"><button class="btn light" onclick="editRFI('${r[0]}')">Edit</button><button class="btn gray" onclick="deleteRFI('${r[0]}')">Delete</button></div>`
+  ]);
+
+  const subRows = f(data.submittals, 3).map(s => [
+    s[0], s[1], s[2], s[3], s[4], `${s[5]}<div class="toolbar"><button class="btn light" onclick="editSubmittal('${s[0]}')">Edit</button><button class="btn gray" onclick="deleteSubmittal('${s[0]}')">Delete</button></div>`
+  ]);
+
+  const coRows = f(data.cos, 2).map(c => [
+    c[0], c[1], c[2], c[3], c[4], `${c[5]}<div class="toolbar"><button class="btn light" onclick="editCO('${c[0]}')">Edit</button><button class="btn gray" onclick="deleteCO('${c[0]}')">Delete</button></div>`
+  ]);
+
+  const punchRows = f(data.punch, 2).map(p => [
+    p[0], p[1], p[2], p[3], p[4], `${p[5]}<div class="toolbar"><button class="btn light" onclick="editPunch('${p[0]}')">Edit</button><button class="btn gray" onclick="deletePunch('${p[0]}')">Delete</button></div>`
   ]);
 
   const timesheetRows = f(data.timesheets, 2).map(t => [
@@ -572,12 +1018,12 @@ function render() {
 
   const content = {
     rfis: table(['ID','Subject','Project','Status','Assignee','Due','Priority / Actions'], rfiRows),
-    submittals: table(['ID','Package','Spec','Project','Status','Due'], f(data.submittals, 3)),
+    submittals: table(['ID','Package','Spec','Project','Status','Due / Actions'], subRows),
     dailylogs: table(['Project','Date','Weather','Manpower','Note'], f(data.dailyLogs, 0)),
     documents: table(['ID','Name','Project','Category','Version','Status'], f(data.docs, 2)),
     subs: table(['ID','Name','Trade','Project','Contact','Compliance'], f(data.subs, 3)),
-    cos: table(['ID','Title','Project','Submitted By','Amount','Status'], f(data.cos, 2)),
-    punch: table(['ID','Item','Project','Location','Assignee','Status'], f(data.punch, 2)),
+    cos: table(['ID','Title','Project','Submitted By','Amount','Status / Actions'], coRows),
+    punch: table(['ID','Item','Project','Location','Assignee','Status / Actions'], punchRows),
     finance: `<div class="grid2eq">${table(['ID','Employee','Project','Hours','Cost Code','Status / Actions'], timesheetRows)}${table(['ID','Vendor','Project','Amount','Status','Due'], f(data.invoices, 2))}</div>`
   };
 
