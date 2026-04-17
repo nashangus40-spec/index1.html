@@ -16,9 +16,10 @@
     .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
     .chip { padding: 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); }
     .form { padding: 48px; }
-    .form input, .form select { width: 100%; height: 46px; border-radius: 14px; border: 1px solid #cbd5e1; padding: 0 14px; margin-top: 12px; }
+    .form input, .form select, .form textarea { width: 100%; min-height: 46px; border-radius: 14px; border: 1px solid #cbd5e1; padding: 10px 14px; margin-top: 12px; font: inherit; }
     .btn { border: 0; border-radius: 14px; padding: 12px 16px; background: #0f172a; color: white; font-weight: 700; cursor: pointer; }
     .btn.light { background: white; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn.gray { background: #e2e8f0; color: #0f172a; }
     .demo { margin-top: 18px; padding: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; line-height: 1.8; }
     .app { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
     .sidebar { background: white; border-right: 1px solid #e2e8f0; padding: 16px; }
@@ -48,11 +49,15 @@
     .tab { border: 0; border-radius: 14px; padding: 10px 14px; background: white; cursor: pointer; font-weight: 700; border: 1px solid #e2e8f0; }
     .tab.active { background: #0f172a; color: white; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f5f9; font-size: 14px; vertical-align: top; }
     th { color: #64748b; font-size: 13px; border-bottom-color: #e2e8f0; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 0; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    .notice { margin-top: 12px; color: #166534; background: #ecfdf5; border: 1px solid #bbf7d0; padding: 10px 12px; border-radius: 12px; display: inline-block; }
     @media (max-width: 1100px) {
       .grid5 { grid-template-columns: repeat(2, 1fr); }
-      .grid2, .grid2eq, .login-card { grid-template-columns: 1fr; }
+      .grid2, .grid2eq, .login-card, .form-grid { grid-template-columns: 1fr; }
       .app { grid-template-columns: 1fr; }
       .sidebar { display: none; }
     }
@@ -74,7 +79,7 @@
           </div>
         </div>
         <h1>Construction management, simplified.</h1>
-        <p>A Procore-style demo with projects, RFIs, submittals, punch list, timesheets, invoices, and change orders.</p>
+        <p>A Procore-style demo with live editing, browser saving, projects, RFIs, submittals, punch list, timesheets, invoices, and change orders.</p>
         <div class="chips">
           <div class="chip">Projects</div>
           <div class="chip">RFIs</div>
@@ -120,11 +125,12 @@
       <div class="nav-item">Change Orders</div>
       <div class="nav-item">Finance</div>
     </aside>
+
     <main class="main">
       <div class="topbar">
         <div>
           <div style="font-size:34px;font-weight:700;">Construction management platform</div>
-          <div class="muted" style="margin-top:6px;">A lightweight Procore-style demo that runs as a single file.</div>
+          <div class="muted" style="margin-top:6px;">Now with live editing and browser save.</div>
         </div>
         <div class="userbox">
           <div id="avatar" class="avatar">JL</div>
@@ -143,6 +149,47 @@
         </select>
       </div>
 
+      <div class="toolbar">
+        <button class="btn" onclick="toggleProjectForm()">Add Project</button>
+        <button class="btn light" onclick="toggleRFIForm()">Add RFI</button>
+        <button class="btn gray" onclick="resetData()">Reset Demo Data</button>
+      </div>
+
+      <div id="projectFormWrap" class="card hidden" style="margin-top:16px;">
+        <div class="section-title">Add project</div>
+        <div class="section-desc">Create a new project and save it in this browser.</div>
+        <div class="form-grid">
+          <input id="newProjectName" placeholder="Project name" />
+          <input id="newProjectClient" placeholder="Client" />
+          <input id="newProjectStage" placeholder="Stage" />
+          <input id="newProjectCompletion" type="number" placeholder="Completion %" />
+          <input id="newProjectBudget" type="number" placeholder="Budget" />
+          <input id="newProjectSpent" type="number" placeholder="Spent" />
+          <input id="newProjectDueDate" type="date" class="full" />
+        </div>
+        <div class="toolbar">
+          <button class="btn" onclick="addProject()">Save Project</button>
+          <button class="btn light" onclick="toggleProjectForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div id="rfiFormWrap" class="card hidden" style="margin-top:16px;">
+        <div class="section-title">Add RFI</div>
+        <div class="section-desc">Create a new RFI and save it in this browser.</div>
+        <div class="form-grid">
+          <input id="newRfiSubject" class="full" placeholder="Subject" />
+          <select id="newRfiProject"></select>
+          <input id="newRfiStatus" placeholder="Status" value="Open" />
+          <input id="newRfiAssignee" placeholder="Assignee" />
+          <input id="newRfiDue" type="date" />
+          <input id="newRfiPriority" placeholder="Priority" value="Medium" />
+        </div>
+        <div class="toolbar">
+          <button class="btn" onclick="addRFI()">Save RFI</button>
+          <button class="btn light" onclick="toggleRFIForm()">Cancel</button>
+        </div>
+      </div>
+
       <div id="stats" class="grid5"></div>
 
       <div class="grid2">
@@ -151,9 +198,15 @@
           <div class="section-desc">Status, schedule progress, and financial burn by job.</div>
           <div id="projects"></div>
         </div>
+
         <div class="card">
           <div class="section-title">Quick notes</div>
-          <div class="section-desc">This version is easy to deploy and edit.</div>
+          <div class="section-desc">Edit these notes and they stay saved in this browser.</div>
+          <textarea id="notesEditor" rows="8" placeholder="Type one note per line..."></textarea>
+          <div class="toolbar">
+            <button class="btn" onclick="saveNotes()">Save Notes</button>
+          </div>
+          <div id="notesSaved" class="notice hidden">Notes saved.</div>
           <div id="notes"></div>
         </div>
       </div>
@@ -164,105 +217,294 @@
   </div>
 
 <script>
-const users = {
-  'pm@siteflow.app': { password: 'demo123', name: 'Jordan Lee', role: 'Project Manager', initials: 'JL' },
-  'super@siteflow.app': { password: 'demo123', name: 'Taylor Smith', role: 'Superintendent', initials: 'TS' },
-  'owner@siteflow.app': { password: 'demo123', name: 'Casey Morgan', role: 'Executive', initials: 'CM' }
+const STORAGE_KEY = 'siteflow-live-edit-v1';
+
+const defaultData = {
+  users: {
+    'pm@siteflow.app': { password: 'demo123', name: 'Jordan Lee', role: 'Project Manager', initials: 'JL' },
+    'super@siteflow.app': { password: 'demo123', name: 'Taylor Smith', role: 'Superintendent', initials: 'TS' },
+    'owner@siteflow.app': { password: 'demo123', name: 'Casey Morgan', role: 'Executive', initials: 'CM' }
+  },
+  projects: [
+    { id: 'P-1001', name: 'Riverside Medical Office', client: 'Northstar Health', stage: 'Construction', completion: 72, budget: 4250000, spent: 3015000, dueDate: '2026-08-15' },
+    { id: 'P-1002', name: 'Cedar Grove Apartments', client: 'Cedar Development', stage: 'Preconstruction', completion: 24, budget: 11800000, spent: 1460000, dueDate: '2027-03-30' },
+    { id: 'P-1003', name: 'Summit Distribution Center', client: 'BluePeak Logistics', stage: 'Closeout', completion: 93, budget: 8900000, spent: 8610000, dueDate: '2026-05-20' }
+  ],
+  rfis: [
+    ['RFI-021','Door hardware conflict at Level 2','Riverside Medical Office','Open','Architect','2026-04-21','High'],
+    ['RFI-022','Roof drain elevation clarification','Riverside Medical Office','Answered','Civil','2026-04-14','Medium'],
+    ['RFI-104','Rebar lap detail at retaining wall','Summit Distribution Center','Draft','Structural','2026-04-25','High']
+  ],
+  submittals: [
+    ['SUB-301','Storefront shop drawings','08 44 13','Riverside Medical Office','In Review','2026-04-22'],
+    ['SUB-302','RTU product data','23 74 13','Riverside Medical Office','Approved as Noted','2026-04-18'],
+    ['SUB-118','Concrete mix design','03 30 00','Summit Distribution Center','Approved','2026-04-10']
+  ],
+  dailyLogs: [
+    ['Riverside Medical Office','2026-04-16','Cloudy, 68F','42 workers','Steel stud framing continued in east wing.'],
+    ['Summit Distribution Center','2026-04-15','Sunny, 74F','26 workers','Dock equipment startup completed.']
+  ],
+  docs: [
+    ['DOC-11','A201 General Conditions.pdf','Riverside Medical Office','Contracts','v3','Current'],
+    ['DOC-12','Issued For Construction Set.pdf','Riverside Medical Office','Drawings','v12','Current'],
+    ['DOC-77','Punchlist Photos.zip','Summit Distribution Center','Closeout','v1','Archived']
+  ],
+  subs: [
+    ['SC-001','Arrow Electrical','Electrical','Riverside Medical Office','Nina Brooks','Current'],
+    ['SC-002','Peak Mechanical','HVAC','Riverside Medical Office','Leo Ramirez','Expiring Soon'],
+    ['SC-003','Stone Ridge Concrete','Concrete','Summit Distribution Center','Derek Cole','Current']
+  ],
+  cos: [
+    ['CO-018','Add nurse station millwork','Riverside Medical Office','PM','$48,250','Pending Owner Approval'],
+    ['CO-019','Dock leveler power relocation','Summit Distribution Center','Superintendent','$16,700','Approved']
+  ],
+  punch: [
+    ['PL-201','Touch-up paint at corridor walls','Summit Distribution Center','South Corridor','Finishes Sub','Open'],
+    ['PL-202','Replace cracked ceiling tile','Riverside Medical Office','Exam Room 214','Interiors Sub','In Progress']
+  ],
+  timesheets: [
+    ['TS-001','Maya Patel','Riverside Medical Office','9 hrs','03-300','Approved'],
+    ['TS-002','Aaron Bell','Cedar Grove Apartments','8 hrs','01-100','Pending']
+  ],
+  invoices: [
+    ['INV-1091','Arrow Electrical','Riverside Medical Office','$98,650','Under Review','2026-04-28'],
+    ['INV-1092','Stone Ridge Concrete','Summit Distribution Center','$143,200','Approved','2026-04-19']
+  ],
+  notes: [
+    'Single-file demo app.',
+    'Easy to update directly in GitHub.',
+    '1 timesheets need review.',
+    '1 invoices are pending.',
+    '1 submittals are in review.'
+  ]
 };
 
-const projects = [
-  { id: 'P-1001', name: 'Riverside Medical Office', client: 'Northstar Health', stage: 'Construction', completion: 72, budget: 4250000, spent: 3015000, dueDate: '2026-08-15' },
-  { id: 'P-1002', name: 'Cedar Grove Apartments', client: 'Cedar Development', stage: 'Preconstruction', completion: 24, budget: 11800000, spent: 1460000, dueDate: '2027-03-30' },
-  { id: 'P-1003', name: 'Summit Distribution Center', client: 'BluePeak Logistics', stage: 'Closeout', completion: 93, budget: 8900000, spent: 8610000, dueDate: '2026-05-20' }
-];
-const rfis = [
-  ['RFI-021','Door hardware conflict at Level 2','Riverside Medical Office','Open','Architect','2026-04-21','High'],
-  ['RFI-022','Roof drain elevation clarification','Riverside Medical Office','Answered','Civil','2026-04-14','Medium'],
-  ['RFI-104','Rebar lap detail at retaining wall','Summit Distribution Center','Draft','Structural','2026-04-25','High']
-];
-const submittals = [
-  ['SUB-301','Storefront shop drawings','08 44 13','Riverside Medical Office','In Review','2026-04-22'],
-  ['SUB-302','RTU product data','23 74 13','Riverside Medical Office','Approved as Noted','2026-04-18'],
-  ['SUB-118','Concrete mix design','03 30 00','Summit Distribution Center','Approved','2026-04-10']
-];
-const dailyLogs = [
-  ['Riverside Medical Office','2026-04-16','Cloudy, 68F','42 workers','Steel stud framing continued in east wing.'],
-  ['Summit Distribution Center','2026-04-15','Sunny, 74F','26 workers','Dock equipment startup completed.']
-];
-const docs = [
-  ['DOC-11','A201 General Conditions.pdf','Riverside Medical Office','Contracts','v3','Current'],
-  ['DOC-12','Issued For Construction Set.pdf','Riverside Medical Office','Drawings','v12','Current'],
-  ['DOC-77','Punchlist Photos.zip','Summit Distribution Center','Closeout','v1','Archived']
-];
-const subs = [
-  ['SC-001','Arrow Electrical','Electrical','Riverside Medical Office','Nina Brooks','Current'],
-  ['SC-002','Peak Mechanical','HVAC','Riverside Medical Office','Leo Ramirez','Expiring Soon'],
-  ['SC-003','Stone Ridge Concrete','Concrete','Summit Distribution Center','Derek Cole','Current']
-];
-const cos = [
-  ['CO-018','Add nurse station millwork','Riverside Medical Office','PM','$48,250','Pending Owner Approval'],
-  ['CO-019','Dock leveler power relocation','Summit Distribution Center','Superintendent','$16,700','Approved']
-];
-const punch = [
-  ['PL-201','Touch-up paint at corridor walls','Summit Distribution Center','South Corridor','Finishes Sub','Open'],
-  ['PL-202','Replace cracked ceiling tile','Riverside Medical Office','Exam Room 214','Interiors Sub','In Progress']
-];
-let timesheets = [
-  ['TS-001','Maya Patel','Riverside Medical Office','9 hrs','03-300','Approved'],
-  ['TS-002','Aaron Bell','Cedar Grove Apartments','8 hrs','01-100','Pending']
-];
-const invoices = [
-  ['INV-1091','Arrow Electrical','Riverside Medical Office','$98,650','Under Review','2026-04-28'],
-  ['INV-1092','Stone Ridge Concrete','Summit Distribution Center','$143,200','Approved','2026-04-19']
-];
+let data = loadData();
 let activeTab = 'rfis';
 
-function currency(n){ return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n); }
-function cell(tag, html){ return `<${tag}>${html}</${tag}>`; }
-function table(headers, rows){ return `<div class="card"><table><thead><tr>${headers.map(h=>cell('th',h)).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>cell('td',c)).join('')}</tr>`).join('')}</tbody></table></div>`; }
+function clone(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
 
-function login(){
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : clone(defaultData);
+  } catch (e) {
+    return clone(defaultData);
+  }
+}
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function resetData() {
+  if (!confirm('Reset all saved browser edits?')) return;
+  data = clone(defaultData);
+  persist();
+  populateProjects();
+  syncNoteEditor();
+  render();
+}
+
+function currency(n) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+}
+function cell(tag, html) {
+  return `<${tag}>${html}</${tag}>`;
+}
+function table(headers, rows) {
+  return `<div class="card"><table><thead><tr>${headers.map(h => cell('th', h)).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => cell('td', c)).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+function login() {
   const email = document.getElementById('email').value.trim();
   const password = document.getElementById('password').value;
-  const user = users[email];
-  if(!user || user.password !== password){ document.getElementById('error').style.display='block'; return; }
-  document.getElementById('error').style.display='none';
+  const user = data.users[email];
+  if (!user || user.password !== password) {
+    document.getElementById('error').style.display = 'block';
+    return;
+  }
+  document.getElementById('error').style.display = 'none';
   document.getElementById('login').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   document.getElementById('username').textContent = user.name;
   document.getElementById('userrole').textContent = user.role;
   document.getElementById('avatar').textContent = user.initials;
   populateProjects();
+  syncNoteEditor();
   render();
 }
-function logout(){
+
+function logout() {
   document.getElementById('app').classList.add('hidden');
   document.getElementById('login').classList.remove('hidden');
 }
-function populateProjects(){
-  const sel = document.getElementById('projectFilter');
-  sel.innerHTML = '<option>All Projects</option>' + projects.map(p=>`<option>${p.name}</option>`).join('');
+
+function populateProjects() {
+  const projectFilter = document.getElementById('projectFilter');
+  const rfiProject = document.getElementById('newRfiProject');
+  const options = '<option>All Projects</option>' + data.projects.map(p => `<option>${p.name}</option>`).join('');
+  projectFilter.innerHTML = options;
+  rfiProject.innerHTML = data.projects.map(p => `<option>${p.name}</option>`).join('');
 }
-function render(){
+
+function syncNoteEditor() {
+  document.getElementById('notesEditor').value = data.notes.join('\n');
+}
+
+function saveNotes() {
+  data.notes = document.getElementById('notesEditor').value.split('\n').map(x => x.trim()).filter(Boolean);
+  persist();
+  render();
+  const msg = document.getElementById('notesSaved');
+  msg.classList.remove('hidden');
+  setTimeout(() => msg.classList.add('hidden'), 1500);
+}
+
+function toggleProjectForm() {
+  document.getElementById('projectFormWrap').classList.toggle('hidden');
+}
+function toggleRFIForm() {
+  document.getElementById('rfiFormWrap').classList.toggle('hidden');
+}
+
+function addProject() {
+  const name = document.getElementById('newProjectName').value.trim();
+  const client = document.getElementById('newProjectClient').value.trim();
+  const stage = document.getElementById('newProjectStage').value.trim() || 'Planning';
+  const completion = Number(document.getElementById('newProjectCompletion').value || 0);
+  const budget = Number(document.getElementById('newProjectBudget').value || 0);
+  const spent = Number(document.getElementById('newProjectSpent').value || 0);
+  const dueDate = document.getElementById('newProjectDueDate').value || '';
+  if (!name || !client) return alert('Enter at least a project name and client.');
+  const nextId = 'P-' + String(1000 + data.projects.length + 1);
+  data.projects.push({ id: nextId, name, client, stage, completion, budget, spent, dueDate });
+  persist();
+  populateProjects();
+  render();
+  ['newProjectName','newProjectClient','newProjectStage','newProjectCompletion','newProjectBudget','newProjectSpent','newProjectDueDate'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('projectFormWrap').classList.add('hidden');
+}
+
+function addRFI() {
+  const subject = document.getElementById('newRfiSubject').value.trim();
+  const project = document.getElementById('newRfiProject').value;
+  const status = document.getElementById('newRfiStatus').value.trim() || 'Open';
+  const assignee = document.getElementById('newRfiAssignee').value.trim() || 'TBD';
+  const due = document.getElementById('newRfiDue').value || '';
+  const priority = document.getElementById('newRfiPriority').value.trim() || 'Medium';
+  if (!subject) return alert('Enter an RFI subject.');
+  const nextId = 'RFI-' + String(100 + data.rfis.length + 1).padStart(3, '0');
+  data.rfis.unshift([nextId, subject, project, status, assignee, due, priority]);
+  persist();
+  render();
+  ['newRfiSubject','newRfiStatus','newRfiAssignee','newRfiDue','newRfiPriority'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('newRfiStatus').value = 'Open';
+  document.getElementById('newRfiPriority').value = 'Medium';
+  document.getElementById('rfiFormWrap').classList.add('hidden');
+}
+
+function editProject(id) {
+  const p = data.projects.find(x => x.id === id);
+  if (!p) return;
+  const name = prompt('Project name:', p.name);
+  if (name === null) return;
+  const client = prompt('Client:', p.client);
+  if (client === null) return;
+  const stage = prompt('Stage:', p.stage);
+  if (stage === null) return;
+  const completion = prompt('Completion %:', p.completion);
+  if (completion === null) return;
+  const budget = prompt('Budget:', p.budget);
+  if (budget === null) return;
+  const spent = prompt('Spent:', p.spent);
+  if (spent === null) return;
+  const dueDate = prompt('Due date (YYYY-MM-DD):', p.dueDate);
+  if (dueDate === null) return;
+  p.name = name.trim() || p.name;
+  p.client = client.trim() || p.client;
+  p.stage = stage.trim() || p.stage;
+  p.completion = Number(completion || p.completion);
+  p.budget = Number(budget || p.budget);
+  p.spent = Number(spent || p.spent);
+  p.dueDate = dueDate.trim() || p.dueDate;
+  persist();
+  populateProjects();
+  render();
+}
+
+function deleteProject(id) {
+  if (!confirm('Delete this project?')) return;
+  data.projects = data.projects.filter(p => p.id !== id);
+  persist();
+  populateProjects();
+  render();
+}
+
+function editRFI(id) {
+  const r = data.rfis.find(x => x[0] === id);
+  if (!r) return;
+  const subject = prompt('Subject:', r[1]);
+  if (subject === null) return;
+  const status = prompt('Status:', r[3]);
+  if (status === null) return;
+  const assignee = prompt('Assignee:', r[4]);
+  if (assignee === null) return;
+  const due = prompt('Due date (YYYY-MM-DD):', r[5]);
+  if (due === null) return;
+  const priority = prompt('Priority:', r[6]);
+  if (priority === null) return;
+  r[1] = subject.trim() || r[1];
+  r[3] = status.trim() || r[3];
+  r[4] = assignee.trim() || r[4];
+  r[5] = due.trim() || r[5];
+  r[6] = priority.trim() || r[6];
+  persist();
+  render();
+}
+
+function deleteRFI(id) {
+  if (!confirm('Delete this RFI?')) return;
+  data.rfis = data.rfis.filter(r => r[0] !== id);
+  persist();
+  render();
+}
+
+function toggleTimesheet(id) {
+  const row = data.timesheets.find(t => t[0] === id);
+  if (!row) return;
+  row[5] = row[5] === 'Approved' ? 'Pending' : 'Approved';
+  persist();
+  render();
+}
+
+function render() {
   const q = document.getElementById('search').value.toLowerCase();
   const projectName = document.getElementById('projectFilter').value;
-  const visibleProjects = projects.filter(p => (projectName==='All Projects'||p.name===projectName) && JSON.stringify(p).toLowerCase().includes(q));
-  const totalBudget = visibleProjects.reduce((s,p)=>s+p.budget,0);
-  const totalSpent = visibleProjects.reduce((s,p)=>s+p.spent,0);
-  const openRFIs = rfis.filter(r => (projectName==='All Projects'||r[2]===projectName) && (r[3]==='Open'||r[3]==='Draft')).length;
-  const pendingCO = cos.filter(c => projectName==='All Projects'||c[2]===projectName).filter(c=>c[5]!=='Approved').length;
-  const openPunch = punch.filter(p => projectName==='All Projects'||p[2]===projectName).filter(p=>p[5]!=='Closed').length;
-  const pendingTime = timesheets.filter(t=>t[5]!=='Approved').length;
+
+  const visibleProjects = data.projects.filter(p =>
+    (projectName === 'All Projects' || p.name === projectName) &&
+    JSON.stringify(p).toLowerCase().includes(q)
+  );
+
+  const totalBudget = visibleProjects.reduce((s, p) => s + p.budget, 0);
+  const totalSpent = visibleProjects.reduce((s, p) => s + p.spent, 0);
+  const openRFIs = data.rfis.filter(r => (projectName === 'All Projects' || r[2] === projectName) && (r[3] === 'Open' || r[3] === 'Draft')).length;
+  const pendingCO = data.cos.filter(c => projectName === 'All Projects' || c[2] === projectName).filter(c => c[5] !== 'Approved').length;
+  const openPunch = data.punch.filter(p => projectName === 'All Projects' || p[2] === projectName).filter(p => p[5] !== 'Closed').length;
+  const pendingTime = data.timesheets.filter(t => t[5] !== 'Approved').length;
 
   document.getElementById('stats').innerHTML = [
-    ['Active projects', visibleProjects.filter(p=>p.stage!=='Closeout').length, 'Portfolio requiring coordination'],
+    ['Active projects', visibleProjects.filter(p => p.stage !== 'Closeout').length, 'Portfolio requiring coordination'],
     ['Open RFIs', openRFIs, 'Awaiting response or issuance'],
     ['Pending COs', pendingCO, 'Unapproved change orders'],
     ['Open punch items', openPunch, 'Closeout and QC follow-up'],
-    ['Budget used', totalBudget ? Math.round(totalSpent/totalBudget*100)+'%' : '0%', `${currency(totalSpent)} of ${currency(totalBudget)}`]
-  ].map(s=>`<div class="card"><div class="stat-title">${s[0]}</div><div class="stat-value">${s[1]}</div><div class="small muted" style="margin-top:10px;">${s[2]}</div></div>`).join('');
+    ['Budget used', totalBudget ? Math.round(totalSpent / totalBudget * 100) + '%' : '0%', `${currency(totalSpent)} of ${currency(totalBudget)}`]
+  ].map(s => `<div class="card"><div class="stat-title">${s[0]}</div><div class="stat-value">${s[1]}</div><div class="small muted" style="margin-top:10px;">${s[2]}</div></div>`).join('');
 
-  document.getElementById('projects').innerHTML = visibleProjects.map(p=>`
+  document.getElementById('projects').innerHTML = visibleProjects.map(p => `
     <div class="project">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
         <div>
@@ -270,37 +512,75 @@ function render(){
           <div style="margin-top:6px;"><span class="badge">${p.stage}</span><span class="badge">${p.id}</span></div>
           <div class="muted" style="margin-top:8px;font-size:14px;">Client: ${p.client}</div>
         </div>
-        <div class="muted small">Due ${p.dueDate}</div>
+        <div class="muted small">Due ${p.dueDate || 'TBD'}</div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px;">
-        <div><div class="small muted">Completion</div><div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:8px;"><div style="height:100%;width:${p.completion}%;background:#0f172a;"></div></div><div style="font-weight:700;margin-top:10px;">${p.completion}% complete</div></div>
+        <div>
+          <div class="small muted">Completion</div>
+          <div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:8px;">
+            <div style="height:100%;width:${p.completion}%;background:#0f172a;"></div>
+          </div>
+          <div style="font-weight:700;margin-top:10px;">${p.completion}% complete</div>
+        </div>
         <div><div class="small muted">Budget</div><div style="font-weight:700;margin-top:10px;">${currency(p.budget)}</div></div>
         <div><div class="small muted">Spent</div><div style="font-weight:700;margin-top:10px;">${currency(p.spent)}</div></div>
       </div>
-    </div>`).join('');
+      <div class="toolbar">
+        <button class="btn light" onclick="editProject('${p.id}')">Edit</button>
+        <button class="btn gray" onclick="deleteProject('${p.id}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
 
-  document.getElementById('notes').innerHTML = [
-    'Single-file demo app.',
-    'Easy to update directly in GitHub.',
-    pendingTime + ' timesheets need review.',
-    invoices.filter(i=>i[4]!=='Approved').length + ' invoices are pending.',
-    submittals.filter(s=>(projectName==='All Projects'||s[3]===projectName)&&s[4]==='In Review').length + ' submittals are in review.'
-  ].map(n=>`<div style="padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;margin-top:10px;">${n}</div>`).join('');
+  document.getElementById('notes').innerHTML = data.notes.map(n =>
+    `<div style="padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;margin-top:10px;">${n}</div>`
+  ).join('');
 
-  const tabs = [['rfis','RFIs'],['submittals','Submittals'],['dailylogs','Daily Logs'],['documents','Documents'],['subs','Subs'],['cos','Change Orders'],['punch','Punch List'],['finance','Finance']];
-  document.getElementById('tabs').innerHTML = tabs.map(t=>`<button class="tab ${activeTab===t[0]?'active':''}" onclick="activeTab='${t[0]}';render();">${t[1]}</button>`).join('');
+  const tabs = [
+    ['rfis', 'RFIs'],
+    ['submittals', 'Submittals'],
+    ['dailylogs', 'Daily Logs'],
+    ['documents', 'Documents'],
+    ['subs', 'Subs'],
+    ['cos', 'Change Orders'],
+    ['punch', 'Punch List'],
+    ['finance', 'Finance']
+  ];
+  document.getElementById('tabs').innerHTML = tabs.map(t =>
+    `<button class="tab ${activeTab === t[0] ? 'active' : ''}" onclick="activeTab='${t[0]}';render();">${t[1]}</button>`
+  ).join('');
 
-  const f = (rows, idx) => rows.filter(r => (projectName==='All Projects'||r[idx]===projectName) && JSON.stringify(r).toLowerCase().includes(q));
+  const f = (rows, idx) => rows.filter(r =>
+    (projectName === 'All Projects' || r[idx] === projectName) &&
+    JSON.stringify(r).toLowerCase().includes(q)
+  );
+
+  const rfiRows = f(data.rfis, 2).map(r => [
+    r[0],
+    r[1],
+    r[2],
+    r[3],
+    r[4],
+    r[5],
+    `${r[6]}<div class="toolbar"><button class="btn light" onclick="editRFI('${r[0]}')">Edit</button><button class="btn gray" onclick="deleteRFI('${r[0]}')">Delete</button></div>`
+  ]);
+
+  const timesheetRows = f(data.timesheets, 2).map(t => [
+    t[0], t[1], t[2], t[3], t[4],
+    `${t[5]}<div class="toolbar"><button class="btn light" onclick="toggleTimesheet('${t[0]}')">${t[5] === 'Approved' ? 'Mark Pending' : 'Approve'}</button></div>`
+  ]);
+
   const content = {
-    rfis: table(['ID','Subject','Project','Status','Assignee','Due','Priority'], f(rfis,2)),
-    submittals: table(['ID','Package','Spec','Project','Status','Due'], f(submittals,3)),
-    dailylogs: table(['Project','Date','Weather','Manpower','Note'], f(dailyLogs,0)),
-    documents: table(['ID','Name','Project','Category','Version','Status'], f(docs,2)),
-    subs: table(['ID','Name','Trade','Project','Contact','Compliance'], f(subs,3)),
-    cos: table(['ID','Title','Project','Submitted By','Amount','Status'], f(cos,2)),
-    punch: table(['ID','Item','Project','Location','Assignee','Status'], f(punch,2)),
-    finance: `<div class="grid2eq">${table(['ID','Employee','Project','Hours','Cost Code','Status'], f(timesheets,2))}${table(['ID','Vendor','Project','Amount','Status','Due'], f(invoices,2))}</div>`
+    rfis: table(['ID','Subject','Project','Status','Assignee','Due','Priority / Actions'], rfiRows),
+    submittals: table(['ID','Package','Spec','Project','Status','Due'], f(data.submittals, 3)),
+    dailylogs: table(['Project','Date','Weather','Manpower','Note'], f(data.dailyLogs, 0)),
+    documents: table(['ID','Name','Project','Category','Version','Status'], f(data.docs, 2)),
+    subs: table(['ID','Name','Trade','Project','Contact','Compliance'], f(data.subs, 3)),
+    cos: table(['ID','Title','Project','Submitted By','Amount','Status'], f(data.cos, 2)),
+    punch: table(['ID','Item','Project','Location','Assignee','Status'], f(data.punch, 2)),
+    finance: `<div class="grid2eq">${table(['ID','Employee','Project','Hours','Cost Code','Status / Actions'], timesheetRows)}${table(['ID','Vendor','Project','Amount','Status','Due'], f(data.invoices, 2))}</div>`
   };
+
   document.getElementById('tabContent').innerHTML = content[activeTab];
 }
 </script>
