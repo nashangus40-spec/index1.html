@@ -1,10 +1,308 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>SiteFlow Live</title>
-  </head>
-  <body style="font-family: Arial; padding: 40px;">
-    <h1>SiteFlow is Live 🚀</h1>
-    <p>You successfully deployed your app.</p>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SiteFlow</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+    .hidden { display: none !important; }
+    .login-wrap { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #0f172a, #111827); padding: 24px; }
+    .login-card { width: 100%; max-width: 980px; background: white; border-radius: 28px; overflow: hidden; display: grid; grid-template-columns: 1.1fr 0.9fr; }
+    .hero { padding: 48px; background: linear-gradient(135deg, #0f172a, #1e293b); color: white; }
+    .hero h1 { font-size: 48px; line-height: 1.05; margin: 24px 0 12px; }
+    .hero p { color: #cbd5e1; }
+    .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+    .chip { padding: 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); }
+    .form { padding: 48px; }
+    .form input, .form select { width: 100%; height: 46px; border-radius: 14px; border: 1px solid #cbd5e1; padding: 0 14px; margin-top: 12px; }
+    .btn { border: 0; border-radius: 14px; padding: 12px 16px; background: #0f172a; color: white; font-weight: 700; cursor: pointer; }
+    .btn.light { background: white; color: #0f172a; border: 1px solid #cbd5e1; }
+    .demo { margin-top: 18px; padding: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; line-height: 1.8; }
+    .app { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+    .sidebar { background: white; border-right: 1px solid #e2e8f0; padding: 16px; }
+    .brand { display: flex; gap: 12px; align-items: center; padding: 8px; }
+    .logo { width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center; background: #0f172a; color: white; font-weight: 700; }
+    .nav-item { padding: 10px 12px; border-radius: 14px; margin-top: 8px; background: #f8fafc; }
+    .main { padding: 28px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .userbox { display: flex; align-items: center; gap: 12px; background: white; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 18px; }
+    .avatar { width: 38px; height: 38px; border-radius: 999px; background: #e2e8f0; display: grid; place-items: center; font-weight: 700; }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .controls input, .controls select { height: 44px; border-radius: 14px; border: 1px solid #cbd5e1; padding: 0 12px; background: white; }
+    .search { min-width: 280px; }
+    .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 18px; }
+    .grid2 { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-top: 18px; }
+    .grid2eq { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 20px; padding: 20px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+    .stat-title { color: #64748b; font-size: 14px; }
+    .stat-value { font-size: 28px; font-weight: 700; margin-top: 10px; }
+    .muted { color: #64748b; }
+    .small { font-size: 12px; }
+    .section-title { font-size: 20px; font-weight: 700; }
+    .section-desc { color: #64748b; font-size: 14px; margin-top: 4px; margin-bottom: 16px; }
+    .project { border: 1px solid #e2e8f0; border-radius: 18px; padding: 16px; margin-top: 12px; }
+    .badge { display: inline-block; padding: 6px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12px; font-weight: 700; margin-right: 6px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+    .tab { border: 0; border-radius: 14px; padding: 10px 14px; background: white; cursor: pointer; font-weight: 700; border: 1px solid #e2e8f0; }
+    .tab.active { background: #0f172a; color: white; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    th { color: #64748b; font-size: 13px; border-bottom-color: #e2e8f0; }
+    @media (max-width: 1100px) {
+      .grid5 { grid-template-columns: repeat(2, 1fr); }
+      .grid2, .grid2eq, .login-card { grid-template-columns: 1fr; }
+      .app { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+    @media (max-width: 700px) {
+      .grid5 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="login" class="login-wrap">
+    <div class="login-card">
+      <div class="hero">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div class="logo">SF</div>
+          <div>
+            <div style="font-size:24px;font-weight:700;">SiteFlow</div>
+            <div class="muted" style="color:#cbd5e1;">Construction operations dashboard</div>
+          </div>
+        </div>
+        <h1>Construction management, simplified.</h1>
+        <p>A Procore-style demo with projects, RFIs, submittals, punch list, timesheets, invoices, and change orders.</p>
+        <div class="chips">
+          <div class="chip">Projects</div>
+          <div class="chip">RFIs</div>
+          <div class="chip">Submittals</div>
+          <div class="chip">Punch List</div>
+          <div class="chip">Timesheets</div>
+          <div class="chip">Invoices</div>
+        </div>
+      </div>
+      <div class="form">
+        <div class="muted small" style="font-weight:700;">Demo sign in</div>
+        <div style="font-size:34px;font-weight:700;margin-top:8px;">Welcome back</div>
+        <div class="muted" style="margin-top:8px;">Use any demo account below.</div>
+        <input id="email" value="pm@siteflow.app" />
+        <input id="password" type="password" value="demo123" />
+        <div id="error" style="color:#dc2626;margin-top:12px;display:none;">Invalid demo login</div>
+        <button class="btn" style="width:100%;margin-top:14px;" onclick="login()">Sign in</button>
+        <div class="demo">
+          <div><strong>Demo accounts</strong></div>
+          <div>pm@siteflow.app / demo123</div>
+          <div>super@siteflow.app / demo123</div>
+          <div>owner@siteflow.app / demo123</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">SF</div>
+        <div>
+          <div style="font-weight:700;">SiteFlow</div>
+          <div class="small muted">Construction Operations</div>
+        </div>
+      </div>
+      <div class="nav-item">Dashboard</div>
+      <div class="nav-item">Projects</div>
+      <div class="nav-item">RFIs</div>
+      <div class="nav-item">Submittals</div>
+      <div class="nav-item">Daily Logs</div>
+      <div class="nav-item">Tasks</div>
+      <div class="nav-item">Change Orders</div>
+      <div class="nav-item">Finance</div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <div style="font-size:34px;font-weight:700;">Construction management platform</div>
+          <div class="muted" style="margin-top:6px;">A lightweight Procore-style demo that runs as a single file.</div>
+        </div>
+        <div class="userbox">
+          <div id="avatar" class="avatar">JL</div>
+          <div>
+            <div id="username" style="font-weight:700;">Jordan Lee</div>
+            <div id="userrole" class="small muted">Project Manager</div>
+          </div>
+          <button class="btn light" onclick="logout()">Log out</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="search" class="search" placeholder="Search projects, RFIs, docs..." oninput="render()" />
+        <select id="projectFilter" onchange="render()">
+          <option>All Projects</option>
+        </select>
+      </div>
+
+      <div id="stats" class="grid5"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="section-title">Project portfolio</div>
+          <div class="section-desc">Status, schedule progress, and financial burn by job.</div>
+          <div id="projects"></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Quick notes</div>
+          <div class="section-desc">This version is easy to deploy and edit.</div>
+          <div id="notes"></div>
+        </div>
+      </div>
+
+      <div class="tabs" id="tabs"></div>
+      <div id="tabContent" style="margin-top:16px;"></div>
+    </main>
+  </div>
+
+<script>
+const users = {
+  'pm@siteflow.app': { password: 'demo123', name: 'Jordan Lee', role: 'Project Manager', initials: 'JL' },
+  'super@siteflow.app': { password: 'demo123', name: 'Taylor Smith', role: 'Superintendent', initials: 'TS' },
+  'owner@siteflow.app': { password: 'demo123', name: 'Casey Morgan', role: 'Executive', initials: 'CM' }
+};
+
+const projects = [
+  { id: 'P-1001', name: 'Riverside Medical Office', client: 'Northstar Health', stage: 'Construction', completion: 72, budget: 4250000, spent: 3015000, dueDate: '2026-08-15' },
+  { id: 'P-1002', name: 'Cedar Grove Apartments', client: 'Cedar Development', stage: 'Preconstruction', completion: 24, budget: 11800000, spent: 1460000, dueDate: '2027-03-30' },
+  { id: 'P-1003', name: 'Summit Distribution Center', client: 'BluePeak Logistics', stage: 'Closeout', completion: 93, budget: 8900000, spent: 8610000, dueDate: '2026-05-20' }
+];
+const rfis = [
+  ['RFI-021','Door hardware conflict at Level 2','Riverside Medical Office','Open','Architect','2026-04-21','High'],
+  ['RFI-022','Roof drain elevation clarification','Riverside Medical Office','Answered','Civil','2026-04-14','Medium'],
+  ['RFI-104','Rebar lap detail at retaining wall','Summit Distribution Center','Draft','Structural','2026-04-25','High']
+];
+const submittals = [
+  ['SUB-301','Storefront shop drawings','08 44 13','Riverside Medical Office','In Review','2026-04-22'],
+  ['SUB-302','RTU product data','23 74 13','Riverside Medical Office','Approved as Noted','2026-04-18'],
+  ['SUB-118','Concrete mix design','03 30 00','Summit Distribution Center','Approved','2026-04-10']
+];
+const dailyLogs = [
+  ['Riverside Medical Office','2026-04-16','Cloudy, 68F','42 workers','Steel stud framing continued in east wing.'],
+  ['Summit Distribution Center','2026-04-15','Sunny, 74F','26 workers','Dock equipment startup completed.']
+];
+const docs = [
+  ['DOC-11','A201 General Conditions.pdf','Riverside Medical Office','Contracts','v3','Current'],
+  ['DOC-12','Issued For Construction Set.pdf','Riverside Medical Office','Drawings','v12','Current'],
+  ['DOC-77','Punchlist Photos.zip','Summit Distribution Center','Closeout','v1','Archived']
+];
+const subs = [
+  ['SC-001','Arrow Electrical','Electrical','Riverside Medical Office','Nina Brooks','Current'],
+  ['SC-002','Peak Mechanical','HVAC','Riverside Medical Office','Leo Ramirez','Expiring Soon'],
+  ['SC-003','Stone Ridge Concrete','Concrete','Summit Distribution Center','Derek Cole','Current']
+];
+const cos = [
+  ['CO-018','Add nurse station millwork','Riverside Medical Office','PM','$48,250','Pending Owner Approval'],
+  ['CO-019','Dock leveler power relocation','Summit Distribution Center','Superintendent','$16,700','Approved']
+];
+const punch = [
+  ['PL-201','Touch-up paint at corridor walls','Summit Distribution Center','South Corridor','Finishes Sub','Open'],
+  ['PL-202','Replace cracked ceiling tile','Riverside Medical Office','Exam Room 214','Interiors Sub','In Progress']
+];
+let timesheets = [
+  ['TS-001','Maya Patel','Riverside Medical Office','9 hrs','03-300','Approved'],
+  ['TS-002','Aaron Bell','Cedar Grove Apartments','8 hrs','01-100','Pending']
+];
+const invoices = [
+  ['INV-1091','Arrow Electrical','Riverside Medical Office','$98,650','Under Review','2026-04-28'],
+  ['INV-1092','Stone Ridge Concrete','Summit Distribution Center','$143,200','Approved','2026-04-19']
+];
+let activeTab = 'rfis';
+
+function currency(n){ return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n); }
+function cell(tag, html){ return `<${tag}>${html}</${tag}>`; }
+function table(headers, rows){ return `<div class="card"><table><thead><tr>${headers.map(h=>cell('th',h)).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>cell('td',c)).join('')}</tr>`).join('')}</tbody></table></div>`; }
+
+function login(){
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const user = users[email];
+  if(!user || user.password !== password){ document.getElementById('error').style.display='block'; return; }
+  document.getElementById('error').style.display='none';
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('username').textContent = user.name;
+  document.getElementById('userrole').textContent = user.role;
+  document.getElementById('avatar').textContent = user.initials;
+  populateProjects();
+  render();
+}
+function logout(){
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');
+}
+function populateProjects(){
+  const sel = document.getElementById('projectFilter');
+  sel.innerHTML = '<option>All Projects</option>' + projects.map(p=>`<option>${p.name}</option>`).join('');
+}
+function render(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const projectName = document.getElementById('projectFilter').value;
+  const visibleProjects = projects.filter(p => (projectName==='All Projects'||p.name===projectName) && JSON.stringify(p).toLowerCase().includes(q));
+  const totalBudget = visibleProjects.reduce((s,p)=>s+p.budget,0);
+  const totalSpent = visibleProjects.reduce((s,p)=>s+p.spent,0);
+  const openRFIs = rfis.filter(r => (projectName==='All Projects'||r[2]===projectName) && (r[3]==='Open'||r[3]==='Draft')).length;
+  const pendingCO = cos.filter(c => projectName==='All Projects'||c[2]===projectName).filter(c=>c[5]!=='Approved').length;
+  const openPunch = punch.filter(p => projectName==='All Projects'||p[2]===projectName).filter(p=>p[5]!=='Closed').length;
+  const pendingTime = timesheets.filter(t=>t[5]!=='Approved').length;
+
+  document.getElementById('stats').innerHTML = [
+    ['Active projects', visibleProjects.filter(p=>p.stage!=='Closeout').length, 'Portfolio requiring coordination'],
+    ['Open RFIs', openRFIs, 'Awaiting response or issuance'],
+    ['Pending COs', pendingCO, 'Unapproved change orders'],
+    ['Open punch items', openPunch, 'Closeout and QC follow-up'],
+    ['Budget used', totalBudget ? Math.round(totalSpent/totalBudget*100)+'%' : '0%', `${currency(totalSpent)} of ${currency(totalBudget)}`]
+  ].map(s=>`<div class="card"><div class="stat-title">${s[0]}</div><div class="stat-value">${s[1]}</div><div class="small muted" style="margin-top:10px;">${s[2]}</div></div>`).join('');
+
+  document.getElementById('projects').innerHTML = visibleProjects.map(p=>`
+    <div class="project">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:18px;font-weight:700;">${p.name}</div>
+          <div style="margin-top:6px;"><span class="badge">${p.stage}</span><span class="badge">${p.id}</span></div>
+          <div class="muted" style="margin-top:8px;font-size:14px;">Client: ${p.client}</div>
+        </div>
+        <div class="muted small">Due ${p.dueDate}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px;">
+        <div><div class="small muted">Completion</div><div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:8px;"><div style="height:100%;width:${p.completion}%;background:#0f172a;"></div></div><div style="font-weight:700;margin-top:10px;">${p.completion}% complete</div></div>
+        <div><div class="small muted">Budget</div><div style="font-weight:700;margin-top:10px;">${currency(p.budget)}</div></div>
+        <div><div class="small muted">Spent</div><div style="font-weight:700;margin-top:10px;">${currency(p.spent)}</div></div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('notes').innerHTML = [
+    'Single-file demo app.',
+    'Easy to update directly in GitHub.',
+    pendingTime + ' timesheets need review.',
+    invoices.filter(i=>i[4]!=='Approved').length + ' invoices are pending.',
+    submittals.filter(s=>(projectName==='All Projects'||s[3]===projectName)&&s[4]==='In Review').length + ' submittals are in review.'
+  ].map(n=>`<div style="padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;margin-top:10px;">${n}</div>`).join('');
+
+  const tabs = [['rfis','RFIs'],['submittals','Submittals'],['dailylogs','Daily Logs'],['documents','Documents'],['subs','Subs'],['cos','Change Orders'],['punch','Punch List'],['finance','Finance']];
+  document.getElementById('tabs').innerHTML = tabs.map(t=>`<button class="tab ${activeTab===t[0]?'active':''}" onclick="activeTab='${t[0]}';render();">${t[1]}</button>`).join('');
+
+  const f = (rows, idx) => rows.filter(r => (projectName==='All Projects'||r[idx]===projectName) && JSON.stringify(r).toLowerCase().includes(q));
+  const content = {
+    rfis: table(['ID','Subject','Project','Status','Assignee','Due','Priority'], f(rfis,2)),
+    submittals: table(['ID','Package','Spec','Project','Status','Due'], f(submittals,3)),
+    dailylogs: table(['Project','Date','Weather','Manpower','Note'], f(dailyLogs,0)),
+    documents: table(['ID','Name','Project','Category','Version','Status'], f(docs,2)),
+    subs: table(['ID','Name','Trade','Project','Contact','Compliance'], f(subs,3)),
+    cos: table(['ID','Title','Project','Submitted By','Amount','Status'], f(cos,2)),
+    punch: table(['ID','Item','Project','Location','Assignee','Status'], f(punch,2)),
+    finance: `<div class="grid2eq">${table(['ID','Employee','Project','Hours','Cost Code','Status'], f(timesheets,2))}${table(['ID','Vendor','Project','Amount','Status','Due'], f(invoices,2))}</div>`
+  };
+  document.getElementById('tabContent').innerHTML = content[activeTab];
+}
+</script>
+</body>
 </html>
